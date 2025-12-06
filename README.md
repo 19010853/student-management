@@ -3,7 +3,8 @@
 Ứng dụng web quản lý học sinh được xây dựng với MERN stack (MongoDB, Express, React, Node.js).
 
 **Bài 1: Thiết lập Dự án & Hiển thị Danh sách Học sinh**  
-**Bài 2: Thêm Chức năng Thêm Học sinh Mới**
+**Bài 2: Thêm Chức năng Thêm Học sinh Mới**  
+**Bài 3: Thêm Chức năng Chỉnh Sửa Thông Tin Học sinh**
 
 ## Cấu trúc dự án
 
@@ -78,6 +79,16 @@ npm start
 - ✅ Tự động cập nhật danh sách sau khi thêm thành công
 - ✅ Xóa trắng form sau khi thêm thành công
 
+### Bài 3: Thêm Chức năng Chỉnh Sửa Thông Tin Học sinh
+- ✅ Nút "Sửa" cho mỗi học sinh trong bảng danh sách
+- ✅ Pop-up modal để chỉnh sửa thông tin (không cần chuyển trang)
+- ✅ Form trong modal tự động điền sẵn thông tin hiện tại của học sinh
+- ✅ API GET /api/students/:id để lấy thông tin một học sinh
+- ✅ API PUT /api/students/:id để cập nhật thông tin học sinh
+- ✅ Modal tự động đóng và cập nhật danh sách sau khi cập nhật thành công
+- ✅ Có thể đóng modal bằng nút "Hủy" hoặc click ra ngoài
+- ✅ Animation fade-in mượt mà cho modal
+
 ## API Endpoints
 
 ### Bài 1
@@ -112,6 +123,42 @@ npm start
 }
 ```
 
+### Bài 3
+- `GET /api/students/:id` - Lấy thông tin một học sinh theo ID
+
+**Response (200 OK):**
+```json
+{
+  "_id": "507f1f77bcf86cd799439011",
+  "name": "Nguyễn Văn A",
+  "age": 18,
+  "class": "12A1",
+  "__v": 0
+}
+```
+
+- `PUT /api/students/:id` - Cập nhật thông tin học sinh
+
+**Request body:**
+```json
+{
+  "name": "Nguyễn Văn B",
+  "age": 19,
+  "class": "12A2"
+}
+```
+
+**Response (200 OK):**
+```json
+{
+  "_id": "507f1f77bcf86cd799439011",
+  "name": "Nguyễn Văn B",
+  "age": 19,
+  "class": "12A2",
+  "__v": 0
+}
+```
+
 ## Kiểm tra
 
 ### Bài 1
@@ -141,6 +188,31 @@ npm start
    - Sau khi thêm thành công, học sinh mới sẽ xuất hiện ngay trong bảng
    - Form sẽ được xóa trắng để sẵn sàng cho lần nhập tiếp theo
    - Kiểm tra MongoDB để xác nhận dữ liệu đã được lưu
+
+### Bài 3
+1. **Kiểm tra nút Sửa:**
+   - Mở http://localhost:3000
+   - Trong bảng danh sách, mỗi hàng học sinh sẽ có cột "Thao tác" với nút "Sửa"
+   - Bấm nút "Sửa" của một học sinh bất kỳ
+
+2. **Kiểm tra Modal chỉnh sửa:**
+   - Sau khi bấm "Sửa", một pop-up modal sẽ xuất hiện ở giữa màn hình
+   - Modal có overlay tối phía sau để làm nổi bật form
+   - Form trong modal sẽ tự động điền sẵn thông tin hiện tại của học sinh
+   - Có nút đóng (×) ở góc trên bên phải của modal
+   - Thay đổi một vài thông tin trong form
+
+3. **Kiểm tra API PUT:**
+   - Bấm nút "Cập nhật" để submit form
+   - Kiểm tra Network tab trong DevTools
+   - Request PUT đến `/api/students/:id` với status 200
+   - Response chứa thông tin học sinh đã được cập nhật
+
+4. **Kiểm tra cập nhật thành công:**
+   - Sau khi cập nhật, modal sẽ tự động đóng
+   - Thông tin học sinh trong bảng sẽ hiển thị giá trị mới ngay lập tức
+   - Có thể bấm "Hủy" hoặc click ra ngoài modal để đóng mà không lưu thay đổi
+   - Kiểm tra MongoDB để xác nhận dữ liệu đã được cập nhật
 
 ## Kết quả
 
@@ -173,6 +245,35 @@ Sau khi hoàn thành Bài 2, giao diện sẽ có thêm form để thêm học s
 - Sau khi thêm thành công, học sinh mới sẽ xuất hiện ngay trong bảng danh sách bên dưới
 - Form sẽ tự động xóa trắng sau khi thêm thành công
 - Giao diện có 2 phần rõ ràng: Form thêm mới ở trên và Bảng danh sách ở dưới
+
+### Bài 3: Modal chỉnh sửa thông tin học sinh
+
+Sau khi hoàn thành Bài 3, khi bấm nút "Sửa", một pop-up modal sẽ xuất hiện:
+
+![Kết quả Bài 3 - Modal chỉnh sửa học sinh](スクリーンショット%202025-12-06%20101712.png)
+
+**Mô tả Modal:**
+- **Modal pop-up** xuất hiện ở giữa màn hình với overlay tối phía sau
+- Tiêu đề **"Chỉnh sửa thông tin học sinh"** ở đầu modal
+- Nút đóng (×) ở góc trên bên phải để đóng modal
+- Form trong modal có 3 trường đã điền sẵn thông tin hiện tại:
+  - **Họ tên**: Đã điền sẵn tên học sinh
+  - **Tuổi**: Đã điền sẵn tuổi
+  - **Lớp**: Đã điền sẵn lớp
+- Hai nút ở cuối form:
+  - **"Cập nhật"** (màu xanh lá) để lưu thay đổi
+  - **"Hủy"** (màu xám) để đóng modal mà không lưu
+- Modal có animation fade-in mượt mà khi mở
+
+Sau khi cập nhật thành công, modal sẽ đóng và danh sách được cập nhật:
+
+![Kết quả Bài 3 - Danh sách sau khi cập nhật](スクリーンショット%202025-12-06%20101752.png)
+
+**Mô tả sau khi cập nhật:**
+- Modal tự động đóng sau khi cập nhật thành công
+- Thông tin học sinh trong bảng được cập nhật ngay lập tức
+- Không cần reload trang hay chuyển trang
+- Giao diện vẫn ở trang danh sách, không bị gián đoạn
 
 ## Cấu trúc dữ liệu Student
 

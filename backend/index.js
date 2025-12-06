@@ -27,6 +27,19 @@ app.get('/api/students', async (req, res) => {
   }
 });
 
+// GET - Get single student by ID
+app.get('/api/students/:id', async (req, res) => {
+  try {
+    const student = await Student.findById(req.params.id);
+    if (!student) {
+      return res.status(404).json({ error: "Student not found" });
+    }
+    res.json(student);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // POST - Create new student
 app.post('/api/students', async (req, res) => {
   try {
@@ -34,6 +47,23 @@ app.post('/api/students', async (req, res) => {
     res.status(201).json(newStudent);
   } catch (e) {
     res.status(400).json({ error: e.message });
+  }
+});
+
+// PUT - Update student
+app.put('/api/students/:id', async (req, res) => {
+  try {
+    const updatedStu = await Student.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    );
+    if (!updatedStu) {
+      return res.status(404).json({ error: "Student not found" });
+    }
+    res.json(updatedStu);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
   }
 });
 

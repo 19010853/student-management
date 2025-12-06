@@ -9,12 +9,26 @@ function App() {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [stuClass, setStuClass] = useState("");
+  
+  // State cho modal chỉnh sửa
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [editingStudent, setEditingStudent] = useState(null);
+  const [editName, setEditName] = useState("");
+  const [editAge, setEditAge] = useState("");
+  const [editClass, setEditClass] = useState("");
 
   useEffect(() => {
-    axios.get(API_URL)
-      .then(response => setStudents(response.data))
-      .catch(error => console.error("Lỗi khi fetch danh sách:", error));
+    fetchStudents();
   }, []);
+
+  const fetchStudents = async () => {
+    try {
+      const response = await axios.get(API_URL);
+      setStudents(response.data);
+    } catch (error) {
+      console.error("Lỗi khi fetch danh sách:", error);
+    }
+  };
 
   const handleAddStudent = (e) => {
     e.preventDefault();
@@ -31,6 +45,40 @@ function App() {
         setStuClass("");
       })
       .catch(err => console.error("Lỗi khi thêm:", err));
+  };
+
+  const handleEditClick = (student) => {
+    setEditingStudent(student);
+    setEditName(student.name);
+    setEditAge(student.age);
+    setEditClass(student.class);
+    setIsEditModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsEditModalOpen(false);
+    setEditingStudent(null);
+    setEditName("");
+    setEditAge("");
+    setEditClass("");
+  };
+
+  const handleUpdate = (e) => {
+    e.preventDefault();
+    axios.put(`${API_URL}/${editingStudent._id}`, {
+      name: editName,
+      age: Number(editAge),
+      class: editClass
+    })
+      .then(res => {
+        console.log("Đã cập nhật:", res.data);
+        // Cập nhật danh sách học sinh
+        setStudents(prev => prev.map(s => 
+          s._id === editingStudent._id ? res.data : s
+        ));
+        handleCloseModal();
+      })
+      .catch(err => console.error("Lỗi khi cập nhật:", err));
   };
 
   return (
@@ -82,6 +130,7 @@ function App() {
               <th>Họ tên</th>
               <th>Tuổi</th>
               <th>Lớp</th>
+              <th>Thao tác</th>
             </tr>
           </thead>
           <tbody>
@@ -90,10 +139,72 @@ function App() {
                 <td>{student.name}</td>
                 <td>{student.age}</td>
                 <td>{student.class}</td>
+                <td>
+                  <button 
+                    onClick={() => handleEditClick(student)}
+                    className="btn btn-edit"
+                  >
+                    Sửa
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+      )}
+
+      {/* Modal chỉnh sửa */}
+      {isEditModalOpen && (
+        <div className="modal-overlay" onClick={handleCloseModal}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Chỉnh sửa thông tin học sinh</h2>
+              <button className="modal-close" onClick={handleCloseModal}>×</button>
+            </div>
+            <form onSubmit={handleUpdate} className="modal-form">
+              <div className="form-group">
+                <input
+                  type="text"
+                  placeholder="Họ tên"
+                  value={editName}
+                  onChange={e => setEditName(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-group">
+                <input
+                  type="number"
+                  placeholder="Tuổi"
+                  value={editAge}
+                  onChange={e => setEditAge(e.target.value)}
+                  required
+                  min="1"
+                />
+              </div>
+              <div className="form-group">
+                <input
+                  type="text"
+                  placeholder="Lớp"
+                  value={editClass}
+                  onChange={e => setEditClass(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="form-actions">
+                <button type="submit" className="btn btn-primary">
+                  Cập nhật
+                </button>
+                <button 
+                  type="button" 
+                  onClick={handleCloseModal}
+                  className="btn btn-cancel"
+                >
+                  Hủy
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );
