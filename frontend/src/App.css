@@ -29,8 +29,17 @@ h2 {
   align-items: center;
 }
 
-.search-container {
+.controls-container {
+  display: flex;
+  gap: 15px;
   margin-bottom: 25px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-container {
+  margin-bottom: 0;
 }
 
 .search-box {
@@ -106,18 +115,30 @@ h2 {
 }
 
 .sort-btn {
-  padding: 10px 20px;
+  padding: 12px 24px;
   background-color: #2196F3;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
-  transition: background-color 0.3s;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .sort-btn:hover {
   background-color: #1976D2;
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.4);
+  transform: translateY(-2px);
+}
+
+.sort-btn:active {
+  transform: translateY(0);
 }
 
 .add-form {

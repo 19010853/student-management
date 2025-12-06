@@ -10,6 +10,7 @@ function App() {
   const [age, setAge] = useState("");
   const [stuClass, setStuClass] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortAsc, setSortAsc] = useState(true);
   
   // State cho modal chỉnh sửa
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -134,48 +135,67 @@ function App() {
         </button>
       </form>
 
-      {/* Ô tìm kiếm */}
+      {/* Ô tìm kiếm và nút sắp xếp */}
       {students.length > 0 && (
-        <div className="search-container">
-          <div className="search-box">
-            <span className="search-icon">🔍</span>
-            <input
-              type="text"
-              placeholder="Tìm kiếm theo tên..."
-              value={searchTerm}
-              onChange={e => setSearchTerm(e.target.value)}
-              className="search-input"
-            />
+        <div className="controls-container">
+          <div className="search-container">
+            <div className="search-box">
+              <span className="search-icon">🔍</span>
+              <input
+                type="text"
+                placeholder="Tìm kiếm theo tên..."
+                value={searchTerm}
+                onChange={e => setSearchTerm(e.target.value)}
+                className="search-input"
+              />
+              {searchTerm && (
+                <button
+                  className="search-clear"
+                  onClick={() => setSearchTerm("")}
+                  title="Xóa tìm kiếm"
+                >
+                  ×
+                </button>
+              )}
+            </div>
             {searchTerm && (
-              <button
-                className="search-clear"
-                onClick={() => setSearchTerm("")}
-                title="Xóa tìm kiếm"
-              >
-                ×
-              </button>
+              <div className="search-info">
+                {(() => {
+                  const filteredCount = students.filter(s => 
+                    s.name.toLowerCase().includes(searchTerm.toLowerCase())
+                  ).length;
+                  return filteredCount > 0 
+                    ? `Tìm thấy ${filteredCount} học sinh`
+                    : `Không tìm thấy học sinh nào`;
+                })()}
+              </div>
             )}
           </div>
-          {searchTerm && (
-            <div className="search-info">
-              {(() => {
-                const filteredCount = students.filter(s => 
-                  s.name.toLowerCase().includes(searchTerm.toLowerCase())
-                ).length;
-                return filteredCount > 0 
-                  ? `Tìm thấy ${filteredCount} học sinh`
-                  : `Không tìm thấy học sinh nào`;
-              })()}
-            </div>
-          )}
+          <button
+            onClick={() => setSortAsc(prev => !prev)}
+            className="sort-btn"
+            title={sortAsc ? "Sắp xếp Z → A" : "Sắp xếp A → Z"}
+          >
+            {sortAsc ? '↑ A → Z' : '↓ Z → A'}
+          </button>
         </div>
       )}
 
-      {/* Lọc danh sách học sinh theo từ khóa tìm kiếm */}
+      {/* Lọc và sắp xếp danh sách học sinh */}
       {(() => {
+        // Lọc danh sách theo từ khóa tìm kiếm
         const filteredStudents = students.filter(s => 
           s.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
+
+        // Sắp xếp danh sách đã lọc
+        const sortedStudents = [...filteredStudents].sort((a, b) => {
+          const nameA = a.name.toLowerCase();
+          const nameB = b.name.toLowerCase();
+          if (nameA < nameB) return sortAsc ? -1 : 1;
+          if (nameA > nameB) return sortAsc ? 1 : -1;
+          return 0;
+        });
 
         if (students.length === 0) {
           return <p className="no-data">Chưa có học sinh nào</p>;
@@ -196,7 +216,7 @@ function App() {
               </tr>
             </thead>
             <tbody>
-              {filteredStudents.map(student => (
+              {sortedStudents.map(student => (
                 <tr key={student._id}>
                   <td>{student.name}</td>
                   <td>{student.age}</td>

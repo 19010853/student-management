@@ -6,7 +6,8 @@
 **Bài 2: Thêm Chức năng Thêm Học sinh Mới**  
 **Bài 3: Thêm Chức năng Chỉnh Sửa Thông Tin Học sinh**  
 **Bài 4: Thêm Chức năng Xóa Học sinh**  
-**Bài 5: Tìm Kiếm Học sinh theo Tên**
+**Bài 5: Tìm Kiếm Học sinh theo Tên**  
+**Bài 6: Sắp Xếp Danh Sách Học sinh theo Tên**
 
 ## Cấu trúc dự án
 
@@ -105,6 +106,15 @@ npm start
 - ✅ Hiển thị thông báo khi không tìm thấy kết quả
 - ✅ Tìm kiếm chỉ ảnh hưởng đến hiển thị, không thay đổi dữ liệu gốc
 - ✅ Xóa nội dung ô tìm kiếm để hiển thị lại toàn bộ danh sách
+
+### Bài 6: Sắp Xếp Danh Sách Học sinh theo Tên
+- ✅ Nút toggle sắp xếp hiển thị cạnh ô tìm kiếm
+- ✅ Sắp xếp theo tên: A → Z (tăng dần) hoặc Z → A (giảm dần)
+- ✅ Kết hợp với tìm kiếm: Sắp xếp danh sách đã lọc
+- ✅ So sánh không phân biệt hoa thường để đảm bảo thứ tự chính xác
+- ✅ Hiển thị trạng thái sắp xếp hiện tại trên nút (↑ A → Z hoặc ↓ Z → A)
+- ✅ Sắp xếp chỉ ảnh hưởng đến hiển thị, không thay đổi dữ liệu gốc
+- ✅ Có thể bấm nhiều lần để đảo qua lại giữa A→Z và Z→A
 
 ## API Endpoints
 
@@ -288,6 +298,40 @@ npm start
    - Xóa nội dung ô tìm kiếm
    - Đảm bảo tất cả học sinh vẫn còn trong danh sách (dữ liệu gốc không bị ảnh hưởng)
 
+### Bài 6
+1. **Kiểm tra nút sắp xếp:**
+   - Mở http://localhost:3000
+   - Nút sắp xếp sẽ xuất hiện cạnh ô tìm kiếm (chỉ hiển thị khi có học sinh)
+   - Nút hiển thị trạng thái hiện tại: "↑ A → Z" hoặc "↓ Z → A"
+
+2. **Kiểm tra sắp xếp A → Z:**
+   - Bấm nút sắp xếp để chuyển sang chế độ "↑ A → Z"
+   - Danh sách sẽ được sắp xếp theo tên từ A đến Z
+   - Kiểm tra thứ tự: Tên bắt đầu bằng chữ cái nhỏ hơn sẽ đứng trước
+
+3. **Kiểm tra sắp xếp Z → A:**
+   - Bấm nút sắp xếp để chuyển sang chế độ "↓ Z → A"
+   - Danh sách sẽ được sắp xếp theo tên từ Z đến A
+   - Kiểm tra thứ tự: Tên bắt đầu bằng chữ cái lớn hơn sẽ đứng trước
+
+4. **Kiểm tra kết hợp với tìm kiếm:**
+   - Nhập từ khóa tìm kiếm (ví dụ: "An")
+   - Danh sách sẽ lọc trước, sau đó sắp xếp
+   - Chỉ các học sinh khớp với từ khóa sẽ được hiển thị và sắp xếp
+
+5. **Kiểm tra toggle sắp xếp:**
+   - Bấm nút sắp xếp nhiều lần
+   - Đảm bảo có thể đảo qua lại giữa A→Z và Z→A
+   - Mỗi lần bấm, thứ tự danh sách sẽ thay đổi
+
+6. **Kiểm tra không phân biệt hoa thường:**
+   - Đảm bảo sắp xếp không bị ảnh hưởng bởi chữ hoa/chữ thường
+   - Ví dụ: "An" và "an" sẽ được sắp xếp cùng nhau
+
+7. **Kiểm tra dữ liệu gốc không bị thay đổi:**
+   - Sắp xếp danh sách
+   - Đảm bảo dữ liệu gốc trong state không bị thay đổi (chỉ hiển thị thay đổi)
+
 ## Kết quả
 
 ### Bài 1: Hiển thị danh sách học sinh
@@ -397,6 +441,44 @@ Sau khi hoàn thành Bài 5, giao diện sẽ có ô tìm kiếm với icon và 
 - Hiển thị số lượng kết quả giúp người dùng biết có bao nhiêu học sinh khớp
 - Nút xóa giúp xóa nhanh từ khóa để xem lại toàn bộ danh sách
 - Giao diện hiện đại, dễ sử dụng
+
+### Bài 6: Chức năng sắp xếp danh sách học sinh theo tên
+
+Sau khi hoàn thành Bài 6, giao diện sẽ có nút sắp xếp cạnh ô tìm kiếm:
+
+![Kết quả Bài 6 - Sắp xếp A → Z](スクリーンショット%202025-12-06%20103518.png)
+
+**Mô tả sắp xếp A → Z:**
+- **Nút sắp xếp** (màu xanh dương) được đặt cạnh ô tìm kiếm
+- Hiển thị **"↑ A → Z"** khi sắp xếp tăng dần (từ A đến Z)
+- Danh sách học sinh được sắp xếp theo thứ tự bảng chữ cái
+- Trong ví dụ: Danh sách 8 học sinh được sắp xếp từ "Adipisci vel animi" đến "Vero et laboriosam"
+- Học sinh có tên bắt đầu bằng chữ cái nhỏ hơn sẽ đứng trước
+
+Khi bấm nút sắp xếp, thứ tự sẽ đảo ngược:
+
+![Kết quả Bài 6 - Sắp xếp Z → A](スクリーンショット%202025-12-06%20103524.png)
+
+**Mô tả sắp xếp Z → A:**
+- Nút sắp xếp hiển thị **"↓ Z → A"** khi sắp xếp giảm dần (từ Z đến A)
+- Danh sách học sinh được sắp xếp ngược lại theo thứ tự bảng chữ cái
+- Trong ví dụ: Danh sách 8 học sinh được sắp xếp từ "Vero et laboriosam" đến "Adipisci vel animi"
+- Học sinh có tên bắt đầu bằng chữ cái lớn hơn sẽ đứng trước
+- Có thể bấm nút nhiều lần để đảo qua lại giữa A→Z và Z→A
+
+**Tính năng:**
+- **Toggle đơn giản**: Một nút để chuyển đổi giữa hai chế độ sắp xếp
+- **Kết hợp với tìm kiếm**: Sắp xếp áp dụng cho danh sách đã lọc
+- **Không phân biệt hoa thường**: So sánh tên không bị ảnh hưởng bởi chữ hoa/chữ thường
+- **Hiển thị trạng thái rõ ràng**: Nút hiển thị mũi tên và hướng sắp xếp hiện tại
+- **Giao diện đẹp**: Nút có shadow, hover effects và transitions mượt mà
+- **Không ảnh hưởng dữ liệu gốc**: Chỉ thay đổi cách hiển thị, không thay đổi dữ liệu trong database
+
+**Ưu điểm:**
+- Dễ sử dụng: Chỉ cần một cú click để thay đổi thứ tự
+- Hiển thị trạng thái rõ ràng giúp người dùng biết đang ở chế độ nào
+- Kết hợp tốt với tìm kiếm để quản lý danh sách hiệu quả
+- Giao diện hiện đại, phù hợp với thiết kế tổng thể
 
 ## Cấu trúc dữ liệu Student
 
