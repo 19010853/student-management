@@ -5,7 +5,8 @@
 **Bài 1: Thiết lập Dự án & Hiển thị Danh sách Học sinh**  
 **Bài 2: Thêm Chức năng Thêm Học sinh Mới**  
 **Bài 3: Thêm Chức năng Chỉnh Sửa Thông Tin Học sinh**  
-**Bài 4: Thêm Chức năng Xóa Học sinh**
+**Bài 4: Thêm Chức năng Xóa Học sinh**  
+**Bài 5: Tìm Kiếm Học sinh theo Tên**
 
 ## Cấu trúc dự án
 
@@ -96,6 +97,14 @@ npm start
 - ✅ Hộp thoại xác nhận (confirm dialog) trước khi xóa để tránh xóa nhầm
 - ✅ Tự động cập nhật danh sách sau khi xóa thành công (học sinh bị xóa sẽ biến mất ngay)
 - ✅ Xử lý lỗi khi xóa không thành công
+
+### Bài 5: Tìm Kiếm Học sinh theo Tên
+- ✅ Ô input tìm kiếm hiển thị phía trên bảng danh sách
+- ✅ Tìm kiếm theo thời gian thực (real-time search) khi người dùng nhập
+- ✅ Lọc danh sách học sinh dựa trên từ khóa tìm kiếm (không phân biệt hoa thường)
+- ✅ Hiển thị thông báo khi không tìm thấy kết quả
+- ✅ Tìm kiếm chỉ ảnh hưởng đến hiển thị, không thay đổi dữ liệu gốc
+- ✅ Xóa nội dung ô tìm kiếm để hiển thị lại toàn bộ danh sách
 
 ## API Endpoints
 
@@ -257,6 +266,28 @@ npm start
    - Kiểm tra MongoDB để xác nhận học sinh đã bị xóa khỏi database
    - Thử xóa nhiều học sinh liên tiếp để đảm bảo không có lỗi
 
+### Bài 5
+1. **Kiểm tra ô tìm kiếm:**
+   - Mở http://localhost:3000
+   - Ô tìm kiếm sẽ xuất hiện phía trên bảng danh sách (chỉ hiển thị khi có học sinh)
+   - Placeholder: "Tìm kiếm theo tên..."
+
+2. **Kiểm tra tìm kiếm theo thời gian thực:**
+   - Nhập một phần tên học sinh vào ô tìm kiếm (ví dụ: "An")
+   - Danh sách sẽ tự động lọc ngay khi bạn gõ, chỉ hiển thị các học sinh có tên chứa "An"
+   - Tìm kiếm không phân biệt hoa thường (ví dụ: "an", "An", "AN" đều cho kết quả giống nhau)
+
+3. **Kiểm tra các trường hợp tìm kiếm:**
+   - Nhập tên đầy đủ của một học sinh → Chỉ hiển thị học sinh đó
+   - Nhập một phần tên → Hiển thị tất cả học sinh có tên chứa phần đó
+   - Nhập từ khóa không tồn tại → Hiển thị thông báo "Không tìm thấy học sinh nào với từ khóa..."
+   - Xóa nội dung ô tìm kiếm → Danh sách trở về đầy đủ tất cả học sinh
+
+4. **Kiểm tra dữ liệu gốc không bị thay đổi:**
+   - Tìm kiếm và lọc danh sách
+   - Xóa nội dung ô tìm kiếm
+   - Đảm bảo tất cả học sinh vẫn còn trong danh sách (dữ liệu gốc không bị ảnh hưởng)
+
 ## Kết quả
 
 ### Bài 1: Hiển thị danh sách học sinh
@@ -343,6 +374,29 @@ Sau khi xác nhận xóa thành công, học sinh sẽ biến mất khỏi danh 
 - Các học sinh còn lại vẫn hiển thị đầy đủ thông tin
 - Giao diện vẫn ở trang danh sách, không bị gián đoạn
 - Trong ví dụ: Học sinh "Minh Khôi" đã bị xóa, chỉ còn 4 học sinh trong danh sách
+
+### Bài 5: Chức năng tìm kiếm học sinh theo tên
+
+Sau khi hoàn thành Bài 5, giao diện sẽ có ô tìm kiếm với icon và hiển thị kết quả:
+
+![Kết quả Bài 5 - Tìm kiếm học sinh](スクリーンショット%202025-12-06%20102957.png)
+
+**Mô tả chức năng tìm kiếm:**
+- **Ô tìm kiếm** được đặt phía trên bảng danh sách, căn giữa với max-width 500px
+- **Icon tìm kiếm (🔍)** ở bên trái ô input để dễ nhận biết
+- **Nút xóa (×)** xuất hiện ở bên phải khi có nội dung trong ô tìm kiếm
+- **Hiển thị số kết quả** phía dưới ô tìm kiếm: "Tìm thấy X học sinh" hoặc "Không tìm thấy học sinh nào"
+- Trong ví dụ: Tìm kiếm với từ khóa "repellendus" → Tìm thấy 1 học sinh
+- **Tìm kiếm theo thời gian thực**: Danh sách tự động lọc ngay khi người dùng gõ
+- **Không phân biệt hoa thường**: "repellendus", "Repellendus", "REPELLENDUS" đều cho kết quả giống nhau
+- **Giao diện đẹp mắt**: Border và shadow khi focus, transitions mượt mà
+- Chỉ hiển thị các học sinh có tên chứa từ khóa tìm kiếm trong bảng
+
+**Ưu điểm:**
+- Tìm kiếm nhanh chóng, không cần bấm nút
+- Hiển thị số lượng kết quả giúp người dùng biết có bao nhiêu học sinh khớp
+- Nút xóa giúp xóa nhanh từ khóa để xem lại toàn bộ danh sách
+- Giao diện hiện đại, dễ sử dụng
 
 ## Cấu trúc dữ liệu Student
 

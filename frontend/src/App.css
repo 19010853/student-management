@@ -1,13 +1,18 @@
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 30px 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
 }
 
 h1 {
   color: #333;
   margin-bottom: 30px;
   text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 h2 {
@@ -24,23 +29,80 @@ h2 {
   align-items: center;
 }
 
+.search-container {
+  margin-bottom: 25px;
+}
+
 .search-box {
-  flex: 1;
-  min-width: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  max-width: 500px;
+  margin: 0 auto 10px;
+}
+
+.search-box:focus-within {
+  border-color: #4CAF50;
+  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
+}
+
+.search-icon {
+  padding: 12px 15px;
+  color: #999;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  user-select: none;
 }
 
 .search-input {
-  width: 100%;
-  padding: 10px 15px;
+  flex: 1;
+  border: none;
+  padding: 12px 10px;
   font-size: 16px;
-  border: 2px solid #ddd;
-  border-radius: 5px;
-  transition: border-color 0.3s;
+  outline: none;
+  background: transparent;
+  color: #333;
 }
 
-.search-input:focus {
-  outline: none;
-  border-color: #4CAF50;
+.search-input::placeholder {
+  color: #999;
+}
+
+.search-clear {
+  background: none;
+  border: none;
+  color: #999;
+  font-size: 24px;
+  padding: 8px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+  line-height: 1;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+.search-clear:hover {
+  color: #f44336;
+  background-color: #ffebee;
+}
+
+.search-info {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 5px;
 }
 
 .sort-btn {
@@ -60,10 +122,15 @@ h2 {
 
 .add-form {
   background: white;
-  padding: 25px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   margin-bottom: 30px;
+  transition: box-shadow 0.3s ease;
+}
+
+.add-form:hover {
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
 }
 
 .form-group {
@@ -142,9 +209,10 @@ h2 {
   width: 100%;
   border-collapse: collapse;
   background: white;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-radius: 12px;
   overflow: hidden;
+  margin-top: 20px;
 }
 
 .students-table thead {
@@ -173,12 +241,14 @@ h2 {
 
 .no-data {
   text-align: center;
-  padding: 40px;
+  padding: 50px 40px;
   color: #999;
   font-size: 18px;
   background: white;
-  border-radius: 8px;
+  border-radius: 12px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-top: 20px;
+  font-style: italic;
 }
 
 /* Modal Styles */
@@ -263,7 +333,12 @@ h2 {
   }
   
   .search-box {
+    max-width: 100%;
     width: 100%;
+  }
+
+  .search-input {
+    font-size: 14px;
   }
   
   .students-table {

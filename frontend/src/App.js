@@ -9,6 +9,7 @@ function App() {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [stuClass, setStuClass] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   
   // State cho modal chỉnh sửa
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -132,44 +133,94 @@ function App() {
           Thêm học sinh
         </button>
       </form>
-      
-      {students.length === 0 ? (
-        <p className="no-data">Chưa có học sinh nào</p>
-      ) : (
-        <table className="students-table">
-          <thead>
-            <tr>
-              <th>Họ tên</th>
-              <th>Tuổi</th>
-              <th>Lớp</th>
-              <th>Thao tác</th>
-            </tr>
-          </thead>
-          <tbody>
-            {students.map(student => (
-              <tr key={student._id}>
-                <td>{student.name}</td>
-                <td>{student.age}</td>
-                <td>{student.class}</td>
-                <td>
-                  <button 
-                    onClick={() => handleEditClick(student)}
-                    className="btn btn-edit"
-                  >
-                    Sửa
-                  </button>
-                  <button 
-                    onClick={() => handleDelete(student)}
-                    className="btn btn-delete"
-                  >
-                    Xóa
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+
+      {/* Ô tìm kiếm */}
+      {students.length > 0 && (
+        <div className="search-container">
+          <div className="search-box">
+            <span className="search-icon">🔍</span>
+            <input
+              type="text"
+              placeholder="Tìm kiếm theo tên..."
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+              className="search-input"
+            />
+            {searchTerm && (
+              <button
+                className="search-clear"
+                onClick={() => setSearchTerm("")}
+                title="Xóa tìm kiếm"
+              >
+                ×
+              </button>
+            )}
+          </div>
+          {searchTerm && (
+            <div className="search-info">
+              {(() => {
+                const filteredCount = students.filter(s => 
+                  s.name.toLowerCase().includes(searchTerm.toLowerCase())
+                ).length;
+                return filteredCount > 0 
+                  ? `Tìm thấy ${filteredCount} học sinh`
+                  : `Không tìm thấy học sinh nào`;
+              })()}
+            </div>
+          )}
+        </div>
       )}
+
+      {/* Lọc danh sách học sinh theo từ khóa tìm kiếm */}
+      {(() => {
+        const filteredStudents = students.filter(s => 
+          s.name.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+
+        if (students.length === 0) {
+          return <p className="no-data">Chưa có học sinh nào</p>;
+        }
+
+        if (filteredStudents.length === 0) {
+          return <p className="no-data">Không tìm thấy học sinh nào với từ khóa "{searchTerm}"</p>;
+        }
+
+        return (
+          <table className="students-table">
+            <thead>
+              <tr>
+                <th>Họ tên</th>
+                <th>Tuổi</th>
+                <th>Lớp</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredStudents.map(student => (
+                <tr key={student._id}>
+                  <td>{student.name}</td>
+                  <td>{student.age}</td>
+                  <td>{student.class}</td>
+                  <td>
+                    <button 
+                      onClick={() => handleEditClick(student)}
+                      className="btn btn-edit"
+                    >
+                      Sửa
+                    </button>
+                    <button 
+                      onClick={() => handleDelete(student)}
+                      className="btn btn-delete"
+                    >
+                      Xóa
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        );
+      })()}
 
       {/* Modal chỉnh sửa */}
       {isEditModalOpen && (
