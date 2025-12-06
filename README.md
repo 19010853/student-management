@@ -4,7 +4,8 @@
 
 **Bài 1: Thiết lập Dự án & Hiển thị Danh sách Học sinh**  
 **Bài 2: Thêm Chức năng Thêm Học sinh Mới**  
-**Bài 3: Thêm Chức năng Chỉnh Sửa Thông Tin Học sinh**
+**Bài 3: Thêm Chức năng Chỉnh Sửa Thông Tin Học sinh**  
+**Bài 4: Thêm Chức năng Xóa Học sinh**
 
 ## Cấu trúc dự án
 
@@ -89,6 +90,13 @@ npm start
 - ✅ Có thể đóng modal bằng nút "Hủy" hoặc click ra ngoài
 - ✅ Animation fade-in mượt mà cho modal
 
+### Bài 4: Thêm Chức năng Xóa Học sinh
+- ✅ Nút "Xóa" cho mỗi học sinh trong bảng danh sách (cạnh nút "Sửa")
+- ✅ API DELETE /api/students/:id để xóa học sinh khỏi database
+- ✅ Hộp thoại xác nhận (confirm dialog) trước khi xóa để tránh xóa nhầm
+- ✅ Tự động cập nhật danh sách sau khi xóa thành công (học sinh bị xóa sẽ biến mất ngay)
+- ✅ Xử lý lỗi khi xóa không thành công
+
 ## API Endpoints
 
 ### Bài 1
@@ -159,6 +167,19 @@ npm start
 }
 ```
 
+### Bài 4
+- `DELETE /api/students/:id` - Xóa học sinh khỏi database
+
+**Response (200 OK):**
+```json
+{
+  "message": "Đã xóa học sinh",
+  "id": "507f1f77bcf86cd799439011"
+}
+```
+
+**Lưu ý:** Nếu không tìm thấy học sinh, API sẽ trả về status 404 với error message.
+
 ## Kiểm tra
 
 ### Bài 1
@@ -213,6 +234,28 @@ npm start
    - Thông tin học sinh trong bảng sẽ hiển thị giá trị mới ngay lập tức
    - Có thể bấm "Hủy" hoặc click ra ngoài modal để đóng mà không lưu thay đổi
    - Kiểm tra MongoDB để xác nhận dữ liệu đã được cập nhật
+
+### Bài 4
+1. **Kiểm tra nút Xóa:**
+   - Mở http://localhost:3000
+   - Trong bảng danh sách, mỗi hàng học sinh sẽ có nút "Xóa" (màu đỏ) cạnh nút "Sửa"
+   - Bấm nút "Xóa" của một học sinh bất kỳ
+
+2. **Kiểm tra hộp thoại xác nhận:**
+   - Sau khi bấm "Xóa", một hộp thoại xác nhận sẽ xuất hiện: "Bạn có chắc muốn xóa học sinh này?"
+   - Nếu bấm "Hủy" hoặc "Cancel", học sinh sẽ không bị xóa
+   - Nếu bấm "OK" hoặc "Xác nhận", quá trình xóa sẽ tiếp tục
+
+3. **Kiểm tra API DELETE:**
+   - Sau khi xác nhận xóa, kiểm tra Network tab trong DevTools
+   - Request DELETE đến `/api/students/:id` với status 200
+   - Response chứa message "Đã xóa học sinh" và ID của học sinh đã xóa
+
+4. **Kiểm tra xóa thành công:**
+   - Sau khi xóa thành công, học sinh sẽ biến mất ngay khỏi bảng danh sách
+   - Danh sách được cập nhật tự động mà không cần reload trang
+   - Kiểm tra MongoDB để xác nhận học sinh đã bị xóa khỏi database
+   - Thử xóa nhiều học sinh liên tiếp để đảm bảo không có lỗi
 
 ## Kết quả
 
@@ -274,6 +317,32 @@ Sau khi cập nhật thành công, modal sẽ đóng và danh sách được c�
 - Thông tin học sinh trong bảng được cập nhật ngay lập tức
 - Không cần reload trang hay chuyển trang
 - Giao diện vẫn ở trang danh sách, không bị gián đoạn
+
+### Bài 4: Chức năng xóa học sinh
+
+Sau khi hoàn thành Bài 4, khi bấm nút "Xóa", một hộp thoại xác nhận sẽ xuất hiện với tên học sinh cụ thể:
+
+![Kết quả Bài 4 - Hộp thoại xác nhận xóa](スクリーンショット%202025-12-06%20102438.png)
+
+**Mô tả hộp thoại xác nhận:**
+- **Hộp thoại xác nhận** xuất hiện khi bấm nút "Xóa"
+- Hiển thị thông báo: **"Bạn có chắc muốn xóa học sinh [Tên học sinh] này?"**
+- Ví dụ: "Bạn có chắc muốn xóa học sinh Minh Khôi này?"
+- Hai nút để lựa chọn:
+  - **"OK"** (màu tím nhạt) để xác nhận xóa
+  - **"Cancel"** (màu tím đậm) để hủy bỏ thao tác xóa
+- Giúp người dùng xác nhận đúng học sinh cần xóa, tránh xóa nhầm
+
+Sau khi xác nhận xóa thành công, học sinh sẽ biến mất khỏi danh sách:
+
+![Kết quả Bài 4 - Danh sách sau khi xóa](スクリーンショット%202025-12-06%20102445.png)
+
+**Mô tả sau khi xóa:**
+- Học sinh đã xóa sẽ biến mất ngay khỏi bảng danh sách
+- Danh sách được cập nhật tự động mà không cần reload trang
+- Các học sinh còn lại vẫn hiển thị đầy đủ thông tin
+- Giao diện vẫn ở trang danh sách, không bị gián đoạn
+- Trong ví dụ: Học sinh "Minh Khôi" đã bị xóa, chỉ còn 4 học sinh trong danh sách
 
 ## Cấu trúc dữ liệu Student
 

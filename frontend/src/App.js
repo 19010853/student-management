@@ -81,6 +81,18 @@ function App() {
       .catch(err => console.error("Lỗi khi cập nhật:", err));
   };
 
+  const handleDelete = (student) => {
+    if (!window.confirm(`Bạn có chắc muốn xóa học sinh ${student.name} này?`)) return;
+
+    axios.delete(`${API_URL}/${student._id}`)
+      .then(res => {
+        console.log(res.data.message);
+        // Xóa học sinh khỏi danh sách
+        setStudents(prevList => prevList.filter(s => s._id !== student._id));
+      })
+      .catch(err => console.error("Lỗi khi xóa:", err));
+  };
+
   return (
     <div className="container">
       <h1>Danh sách học sinh</h1>
@@ -145,6 +157,12 @@ function App() {
                     className="btn btn-edit"
                   >
                     Sửa
+                  </button>
+                  <button 
+                    onClick={() => handleDelete(student)}
+                    className="btn btn-delete"
+                  >
+                    Xóa
                   </button>
                 </td>
               </tr>
